@@ -105,13 +105,18 @@ export default function App() {
         </div>
 
         <div className="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
-          {/* Gateway URL Box */}
+          {/* Gateway URL Box / Terminal Input */}
           <div className="space-y-2 mt-2">
-            <div className="sketch-box">
-              <p className="font-mono text-xs truncate text-[#00FF41]/80">
-                <span className="text-[#00FF41] mr-2 opacity-50">$</span>
-                {gatewayUrl}
-              </p>
+            <div className="sketch-box group focus-within:border-[#00FF41]">
+              <div className="flex items-center gap-2">
+                <span className="text-[#00FF41] opacity-50 font-mono italic">$</span>
+                <input 
+                  type="text"
+                  defaultValue={gatewayUrl}
+                  placeholder="ENTER_CMD_OR_GATEWAY_OVERRIDE..."
+                  className="bg-transparent border-none outline-none font-mono text-xs text-[#00FF41]/80 w-full placeholder:opacity-30"
+                />
+              </div>
             </div>
             
             <div className="flex gap-2">
@@ -131,6 +136,21 @@ export default function App() {
                 className={`hacker-btn btn-stop ${!isRunning ? 'opacity-30 cursor-not-allowed' : ''}`}
                >
                  STOP
+               </button>
+               <button 
+                onClick={() => {
+                  const testMsg: Message = {
+                    id: Math.random().toString(36).substr(2, 9),
+                    phoneNumber: "+7 (XXX) XXX-XX-XX",
+                    message: "PROTOCOL_VERIFIED: CHANNEL_ESTABLISHED",
+                    status: 'sent',
+                    createdAt: new Date().toISOString()
+                  };
+                  setMessages(prev => [testMsg, ...prev]);
+                }}
+                className="hacker-btn border-[#00FF41]/20 text-[#00FF41]/40 hover:text-[#00FF41] hover:border-[#00FF41] text-[9px]"
+               >
+                 TEST_SEND
                </button>
             </div>
           </div>
