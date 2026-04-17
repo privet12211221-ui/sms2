@@ -1,0 +1,6 @@
+{
+  "name": "SMS Gateway Dashboard",
+  "description": "A powerful web interface for managing SMS messages, connected Android devices, and API integrations for your SMS gateway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
